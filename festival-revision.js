@@ -1,0 +1,31 @@
+(() => {
+  const two = document.getElementById('two');
+  const gateTile = two.querySelector('.tile');
+  const notice = two.querySelector('pre');
+  notice.textContent = '시리우스가 기억하는 진실\n\n이 기록을 발견한 후발대에게.\n\n우리가 확보한 연구 기록과 귀환 장치의 수리 단서는\n재판관들의 눈을 피해 네 가지 장치에 숨겨 두었다.\n\n장치에서 드러나는 네 과학자의 이름을 찾아\n대표 업적이 발표된 연도순으로 배열하라.\n\n그것이 귀환 장치의 복구 암호다.\n\n우리의 임무를 이어 기록을 지켜라.\n수리가 완료되면 긴급 귀환할 수 있다.';
+  gateTile.querySelector('h3').textContent = '첫 번째 꺾이는 지점 · NFC 보안문 모형';
+  const gateParagraphs = gateTile.querySelectorAll('p');
+  gateParagraphs[0].textContent = '시리우스에 도착한 후 두 번째 교실로 들어가 안내문을 확인하고 통로를 따라 이동한다. 교실 안에서 처음으로 꺾이는 지점에 기록 보존 집단의 NFC 보안문 모형을 배치한다. 연구원 ID 카드를 태그하면 조력자 신분이 인증되고 보안문 모형이 올라간다.';
+  gateParagraphs[1].textContent = '웹에서는 버튼으로 NFC 인식을 모의 체험한다. 폼보드 외벽과 가벼운 격자형 보안문으로 제작하며 모형만 움직인다. 실제 통행 및 비상 대피 공간은 항상 확보한다.';
+  notice.parentElement.after(gateTile);
+  const world = document.querySelector('main > section');
+  world.querySelectorAll('p')[1].textContent = '참가자는 선발대를 구하는 구조대가 아니라 그들의 흔적을 따라 임무를 이어받는 후발대원이다. 타임머신을 타고 시리우스에 도착한 뒤 두 번째 교실에서 안내문을 확인하고, 통로의 첫 번째 꺾이는 지점에서 연구원 ID 카드로 조력자 신분을 인증하여 보안문 모형을 연다. 연구 기록을 지키며 네 가지 실험에서 과학자의 이름을 찾는다. 대표 업적이 발표된 연도순으로 이름을 배열한 복구 암호로 최종 문제를 해결하면 귀환 장치의 수리가 완료되어 긴급 귀환할 수 있다.';
+  document.querySelector('#one .tile p').textContent = '타로 체험 후 팀에 NFC 연구원 ID 카드를 전달한다. 카드는 이후 체험에 사용하므로 끝까지 보관하도록 안내한다. 두 번째 교실 통로에서 처음으로 꺾이는 지점의 NFC 보안문 앞에서 기록 보존 집단의 조력자 신분을 인증하는 수단으로 사용한다.';
+  const mapTexts = [...document.querySelectorAll('#map svg text')];
+  const oldGateLabel = mapTexts.find(el => el.textContent === 'NFC 성문');
+  if (oldGateLabel) { oldGateLabel.textContent = 'NFC 보안문'; oldGateLabel.setAttribute('x', '438'); oldGateLabel.setAttribute('y', '313'); }
+  const missionLabel = mapTexts.find(el => el.textContent === '별빛 지시');
+  if (missionLabel) missionLabel.textContent = '선발대 안내문';
+  const marker = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+  marker.setAttribute('d', 'M416 278L434 296M416 296L434 278');
+  marker.setAttribute('stroke', '#57cf89'); marker.setAttribute('stroke-width', '3');
+  document.querySelector('#map svg').insertBefore(marker, document.getElementById('dot'));
+  document.querySelector('#map > p').textContent = '다음 버튼을 눌러 참가자의 이동을 확인한다. 두 번째 교실 입장 후 안내문을 확인하고, 통로가 처음 꺾이는 지점에서 NFC 보안문 모형을 작동시킨다. 도면의 초록색 표시는 보안문 모형의 배치 지점이며 실측 도면은 아니다.';
+  stages.splice(4, 3, [425,115,'두 번째 교실 입장 · 안내문','시리우스 도착 후 선발대의 메시지와 임무 확인'], [425,290,'첫 번째 꺾이는 지점 · NFC 보안문','통로를 따라 이동한 뒤 연구원 ID 카드로 조력자 신분 인증 · 보안문 모형 상승'], [455,290,'실험 ①','보안문 인증 후 죽은 자의 심장 체험']);
+  stages[10][3] = '네 과학자의 이름을 대표 업적 발표 연도순으로 배열해 복구 암호 입력 · 정답 시 귀환 장치 수리 완료';
+  draw();
+  warp = function() { wt.forEach(clearTimeout); ['시스템 가동','시간 터널 진입','과거의 시리우스에 도착','두 번째 교실에서 선발대가 남긴 안내문을 확인하십시오'].forEach((text,i) => wt.push(setTimeout(() => document.getElementById('warp').textContent = text, i*1200))); };
+  document.querySelector('#trial > p').textContent = '복구 암호를 입력하십시오. 재판관 앞에서 찾아낸 네 과학자의 이름을 대표 업적이 발표된 연도순으로 배열한다. 올바른 복구 암호를 입력하면 귀환 장치의 수리가 완료되어 긴급 귀환이 가능해진다.';
+  document.getElementById('submit').textContent = '복구 암호 제출 · 수리 시도';
+  document.querySelector('#notes .warning').textContent = '이 자료는 전체 학생용 기획 가이드이며 상세 제작 매뉴얼은 별도 작성한다. 보안문 모형의 모터 및 구동부, 압전 감지, 형광 조명, 발전기 안전, Makey Makey 인식, 실제 공간 치수는 검증 전이다.';
+})();
